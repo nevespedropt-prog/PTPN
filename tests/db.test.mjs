@@ -85,6 +85,8 @@ await db.exec(fs.readFileSync(repo + 'migrate_v41_coach_edits_habit_logs.sql', '
 await db.exec(fs.readFileSync(repo + 'migrate_v41_coach_edits_habit_logs.sql', 'utf8')) // re-runnable
 await db.exec(fs.readFileSync(repo + 'migrate_v42_coach_edits_progress.sql', 'utf8'))
 await db.exec(fs.readFileSync(repo + 'migrate_v42_coach_edits_progress.sql', 'utf8')) // re-runnable
+await db.exec(fs.readFileSync(repo + 'migrate_v43_text_feedback.sql', 'utf8'))
+await db.exec(fs.readFileSync(repo + 'migrate_v43_text_feedback.sql', 'utf8')) // re-runnable
 await db.exec(fs.readFileSync(repo + 'seed.sql', 'utf8'))
 await db.exec(fs.readFileSync(repo + 'seed.sql', 'utf8')) // re-runnable
 await db.exec(fs.readFileSync(repo + 'seed_meal_plans.sql', 'utf8'))

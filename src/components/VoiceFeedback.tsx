@@ -159,7 +159,7 @@ export default function VoiceFeedback({ videoId, clientId, initial, onSaved, onS
       {audioPath && <p className="mute small">Saving will replace the previous voice note.</p>}
     </div>}
     {error && <p className="err" role="alert">{error}</p>}
-    <button disabled={busy || starting || recording || (!text.trim() && !blob && !audioPath)}>{busy ? 'Saving feedback...' : 'Save technique feedback'}</button>
+    <button disabled={busy || starting || recording || (!text.trim() && !blob && !audioPath)}>{busy ? 'Saving feedback...' : 'Save reply'}</button>
     {saved && <p className="ok" role="status">Feedback saved and visible to your client.</p>}
   </form>
 }
