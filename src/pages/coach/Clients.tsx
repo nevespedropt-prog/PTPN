@@ -4,7 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { useClients } from '../../hooks'
 import { localDate, niceDate } from '../../lib/dates'
 import type { ClientWorkout, Profile } from '../../types'
-import { Avatar, Empty, PageHead, Sheet, Skeleton } from '../../components/ui'
+import { Avatar, Empty, PageHead, PasswordInput, Sheet, Skeleton } from '../../components/ui'
 import Icon from '../../components/Icon'
 
 function AddClient({ onDone, onClose }: { onDone: () => void; onClose: () => void }) {
@@ -42,7 +42,7 @@ function AddClient({ onDone, onClose }: { onDone: () => void; onClose: () => voi
     <form className="stack" onSubmit={add}>
       <input placeholder="Full name" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} required />
       <input type="email" placeholder="Email" value={f.email} onChange={e => setF({ ...f, email: e.target.value })} required />
-      <input placeholder="Temporary password (min 6)" minLength={6} value={f.password} onChange={e => setF({ ...f, password: e.target.value })} required />
+      <PasswordInput placeholder="Temporary password (min 6)" autoComplete="new-password" minLength={6} value={f.password} onChange={e => setF({ ...f, password: e.target.value })} required />
       <button disabled={busy}>{busy ? 'Adding...' : 'Add client'}</button>
       {err && <span className="err">{err}</span>}
       <p className="mute small" style={{ margin: 0 }}>The account is created already confirmed. They can change the password from their Account page.</p>

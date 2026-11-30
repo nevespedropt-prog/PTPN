@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { Logo } from '../components/Logo'
+import { PasswordInput } from '../components/ui'
 
 export default function Login() {
   const [mode, setMode] = useState<'in' | 'up'>('in')
@@ -37,7 +38,7 @@ export default function Login() {
         <form className="col" onSubmit={submit}>
           {mode === 'up' && <input placeholder="Full name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} required />}
           <input type="email" placeholder="Email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required />
-          <input type="password" placeholder="Password (min 6)" minLength={6} autoComplete={mode === 'in' ? 'current-password' : 'new-password'}
+          <PasswordInput placeholder="Password (min 6)" minLength={6} autoComplete={mode === 'in' ? 'current-password' : 'new-password'}
             value={password} onChange={e => setPassword(e.target.value)} required />
           <button disabled={busy}>{busy ? 'One moment...' : mode === 'in' ? 'Sign in' : 'Create account'}</button>
         </form>
