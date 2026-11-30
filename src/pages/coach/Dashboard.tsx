@@ -105,7 +105,7 @@ export default function Dashboard() {
     urgentAttention > 0 ? { key: 'priority:urgent', fp: fingerprint(urgentIds), label: 'Urgent client follow-up', detail: 'Low mood or multiple missed workouts', count: urgentAttention, href: '#needs-attention' } : null,
     d.msgs.length > 0 ? { key: 'priority:messages', fp: fingerprint(latestMessageIds), label: 'Unread messages', detail: `${unreadBy.size} conversation${unreadBy.size === 1 ? '' : 's'} awaiting a reply`, count: d.msgs.length, href: '#dashboard-inbox' } : null,
     (queueCounts.weekly ?? 0) > 0 ? { key: 'priority:weekly', fp: fingerprint(queueIds.weekly), label: 'Weekly reviews', detail: 'Client check-ins awaiting feedback', count: queueCounts.weekly!, href: '#weekly-reviews' } : null,
-    (queueCounts.technique ?? 0) > 0 ? { key: 'priority:technique', fp: fingerprint(queueIds.technique), label: 'Technique reviews', detail: 'Exercise videos awaiting feedback', count: queueCounts.technique!, href: '#technique-reviews' } : null,
+    (queueCounts.technique ?? 0) > 0 ? { key: 'priority:technique', fp: fingerprint(queueIds.technique), label: 'Exercise feedback', detail: 'Client messages waiting for your reply', count: queueCounts.technique!, href: '#technique-reviews' } : null,
     routineAttention > 0 ? { key: 'priority:routine', fp: fingerprint(routineIds), label: 'Routine client follow-up', detail: 'Training inactivity or no recent schedule', count: routineAttention, href: '#needs-attention' } : null,
   ].filter((item): item is NonNullable<typeof item> => !!item)
   const ticksOff = !acks.ready || acks.failed
