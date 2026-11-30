@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import Icon, { type IconName } from './Icon'
 import { cx, hue, initials } from '../lib/util'
 import { lockScroll } from '../lib/scrollLock'
@@ -129,6 +129,23 @@ export function Stars({ value, onChange }: { value: number | null; onChange: (n:
           <Icon name="star" size={18} />
         </button>
       ))}
+    </div>
+  )
+}
+
+// A password box with an eye button to show or hide what is typed.
+export function PasswordInput({ style, ...props }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'>) {
+  const [shown, setShown] = useState(false)
+  return (
+    <div className="pw-field" style={style}>
+      <input {...props} type={shown ? 'text' : 'password'} />
+      <button type="button" className="pw-eye" aria-label={shown ? 'Hide password' : 'Show password'} aria-pressed={shown} onClick={() => setShown(v => !v)}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+          {shown && <path d="M4 4l16 16" />}
+        </svg>
+      </button>
     </div>
   )
 }

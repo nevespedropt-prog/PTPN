@@ -5,6 +5,7 @@ import { HealthForm } from '../components/Consent'
 import HealthScreeningView from '../components/HealthScreeningView'
 import type { ClientHealth, TasterSession } from '../types'
 import { disablePush, enablePush, pushState, type PushState } from '../lib/push'
+import { PasswordInput } from '../components/ui'
 
 export default function Account() {
   const { session, profile } = useAuth()
@@ -104,8 +105,8 @@ export default function Account() {
       )}
       <form className="card col" onSubmit={change}>
         <h2>Change password</h2>
-        <input type="password" placeholder="New password (min 6)" minLength={6} autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} required />
-        <input type="password" placeholder="Repeat new password" minLength={6} autoComplete="new-password" value={again} onChange={e => setAgain(e.target.value)} required />
+        <PasswordInput placeholder="New password (min 6)" minLength={6} autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} required />
+        <PasswordInput placeholder="Repeat new password" minLength={6} autoComplete="new-password" value={again} onChange={e => setAgain(e.target.value)} required />
         <button disabled={busy}>{busy ? 'Saving...' : 'Update password'}</button>
         {msg && <span className={msg.ok ? 'ok' : 'err'}>{msg.text}</span>}
       </form>
