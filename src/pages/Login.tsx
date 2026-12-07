@@ -26,6 +26,7 @@ export default function Login() {
 
   return (
     <main className="auth">
+      <div className="auth-bg" aria-hidden="true" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}brand/coach-login.webp)` }} />
       <div className="hero">
         <Logo size={72} tagline />
         <p className="auth-caption">Training. Nutrition. Progress.</p>

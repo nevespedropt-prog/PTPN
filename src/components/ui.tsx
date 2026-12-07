@@ -149,3 +149,8 @@ export function PasswordInput({ style, ...props }: Omit<InputHTMLAttributes<HTML
     </div>
   )
 }
+
+// Pedro's photo, as a round avatar. Decorative: the name is always written next to it.
+export function CoachAvatar({ size = 44 }: { size?: number }) {
+  return <img className="coach-face" src={import.meta.env.BASE_URL + 'brand/coach-face.webp'} alt="" width={size} height={size} style={{ width: size, height: size }} />
+}

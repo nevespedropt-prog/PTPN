@@ -661,3 +661,12 @@ button.empty-goal { width: 100%; display: flex; align-items: center; justify-con
 .pw-field input { width: 100%; padding-right: 48px; }
 .pw-eye { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 38px; height: 38px; min-height: 0; padding: 0; display: grid; place-items: center; background: transparent; border: 0; box-shadow: none; color: var(--ink-2); cursor: pointer; border-radius: 10px; }
 .pw-eye:hover, .pw-eye[aria-pressed="true"] { color: var(--gold); }
+
+/* coach photo: avatar, Home card and sign-in backdrop (photos are softened to sit with the gold and charcoal look) */
+.coach-face { border-radius: 50%; object-fit: cover; border: 1.5px solid var(--gold-dark); background: var(--field); flex: none; filter: saturate(.85); }
+.coach-card { display: flex; gap: 14px; align-items: center; }
+.coach-card img { width: 84px; height: 112px; object-fit: cover; object-position: 50% 30%; border-radius: 14px; border: 1px solid var(--line-2); filter: saturate(.8); flex: none; }
+.coach-card .grow { min-width: 0; }
+.auth-bg { position: fixed; inset: 0; z-index: -1; background-size: cover; background-position: 48% 40%; filter: saturate(.55) brightness(.9); }
+.auth-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(17, 17, 18, .72), rgba(17, 17, 18, .93)); }
+.page-head .coach-head { display: flex; align-items: center; gap: 12px; }

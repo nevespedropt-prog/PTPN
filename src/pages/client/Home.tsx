@@ -75,6 +75,16 @@ export default function Home() {
     <>
       <PageHead eyebrow={longDay(today)} title={`${greeting()}, ${firstName(profile?.full_name ?? '')}`} />
 
+      <div className="card coach-card">
+        <img src={import.meta.env.BASE_URL + 'brand/coach-card.webp'} alt="Pedro, your coach" width="84" height="112" />
+        <div className="grow">
+          <span className="eyebrow">Your coach</span>
+          <h2 style={{ margin: '2px 0 4px' }}>Pedro</h2>
+          <p className="mute" style={{ margin: '0 0 8px' }}>Questions about a session or an exercise? Message me any time.</p>
+          <Link to="/chat" className="link">Message Pedro</Link>
+        </div>
+      </div>
+
       {taster && <div className="card goal-card">
         <span className="eyebrow">My fitness goal</span><h2>{taster.goal}</h2>
         <div className="row"><span className="badge red">Target {new Date(`${taster.target_date}T12:00:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
