@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../auth'
 import { clockTime, niceDate } from '../lib/dates'
 import type { Message, Profile } from '../types'
-import { Avatar, Empty } from '../components/ui'
+import { Avatar, CoachAvatar, Empty } from '../components/ui'
 import Icon from '../components/Icon'
 
 export function Conversation({ clientId }: { clientId: string }) {
@@ -83,7 +83,7 @@ export function ClientChat() {
   const { profile } = useAuth()
   return (
     <>
-      <div className="page-head"><div><div className="eyebrow">Messages</div><h1>Your coach</h1></div></div>
+      <div className="page-head"><div className="coach-head"><CoachAvatar size={52} /><div><div className="eyebrow">Messages</div><h1>Your coach</h1></div></div></div>
       <Conversation clientId={profile!.id} />
     </>
   )
