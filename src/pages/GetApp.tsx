@@ -50,6 +50,19 @@ export default function GetApp() {
       <div className="hero"><Logo size={64} /></div>
       <h1 style={{ textAlign: 'center' }}>Get the app</h1>
       {here && <div className="card"><span className="ok">You are already using the installed app.</span></div>}
+      <div className="card col">
+        <h2>Watch how to install</h2>
+        <div className="mute small">About a minute. Android and iPhone.</div>
+        <video
+          controls
+          playsInline
+          preload="metadata"
+          poster={import.meta.env.BASE_URL + 'media/install-poster.jpg'}
+          src={import.meta.env.BASE_URL + 'media/install-ptpn.mp4'}
+          aria-label="How to install the PTPN app on Android and iPhone"
+          style={{ width: '100%', borderRadius: 14, background: '#000', aspectRatio: '9 / 16' }}
+        />
+      </div>
       {order.map(k => (k === 'ios' ? iosCard : androidCard))}
       <p className="center small mute">{android || ios ? '' : 'Open this page on your phone to install. '}<Link to="/">Back to PTPN</Link></p>
     </main>
