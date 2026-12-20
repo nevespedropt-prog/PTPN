@@ -4,7 +4,7 @@ export async function offlineChecks({ open, sql, IDS, BASE, ok }) {
   // Client logs a scheduled workout with no signal
   const w = (await sql("insert into workouts(name, created_by) values('Offline log test', $1) returning id", [IDS.coach]))[0].id
   const ex = (await sql('select id from exercises order by name limit 1'))[0].id
-  await sql("insert into workout_items(workout_id, exercise_id, sort, sets, reps) values($1,$2,0,2,'8')", [w, ex])
+  await sql("insert into workout_items(workout_id, exercise_id, exercise_name, sort, sets, reps) values($1,$2,'Offline move',0,2,'8')", [w, ex])
   const cw = (await sql("insert into client_workouts(client_id, workout_id, date) values($1,$2,current_date) returning id", [IDS.ana, w]))[0].id
   const ana = await open('ana', { w: 390, h: 844 })
   await ana.page.goto(BASE + '/session/' + cw, { waitUntil: 'networkidle' })
