@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { Session as AuthSession } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
+import { warmOfflineData } from './lib/bundles'
 import type { Profile } from './types'
 
 interface AuthState { session: AuthSession | null; profile: Profile | null; loading: boolean }
@@ -28,7 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!navigator.onLine) { const c = cached(); if (c) { setProfile(c); setLoading(false) } }
     Promise.resolve(supabase.from('profiles').select('*').eq('id', userId).single())
       .then(({ data, error }) => { 
-        if (data) { try { localStorage.setItem(key, JSON.stringify(data)) } catch { /* storage full or blocked */ } setProfile(data as Profile) }
+        if (data) { try { localStorage.setItem(key, JSON.stringify(data)) } catch { /* storage full or blocked */ } setProfile(data as Profile); void warmOfflineData(data as Profile) }
         else setProfile(error && !error.code ? cached() : null) // no error code means the request never reached the server
         setLoading(false)
       })

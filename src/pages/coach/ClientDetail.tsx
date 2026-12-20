@@ -174,7 +174,7 @@ function Training({ id }: { id: string }) {
   async function custom() {
     setCreating(true)
     const first = (client?.full_name ?? '').split(' ')[0]
-    const { data, error } = await supabase.from('workouts').insert({ name: first ? `${first}'s workout` : 'Custom workout', created_by: profile!.id }).select().single()
+    const { data, error } = await supabase.from('workouts').insert({ id: crypto.randomUUID(), name: first ? `${first}'s workout` : 'Custom workout', created_by: profile!.id }).select().single()
     setCreating(false)
     if (error || !data) return alert(error?.message ?? 'Could not create the workout')
     nav(`/library/workouts/${data.id}?assignTo=${id}`)
@@ -235,7 +235,7 @@ function Training({ id }: { id: string }) {
     const have = new Set(cws.map(c => c.workout_id + '|' + c.date))
     const fresh = rows.filter(r => !have.has(r.workout_id + '|' + r.date))
     if (!fresh.length) return { added: 0, skipped: rows.length }
-    const { error } = await supabase.from('client_workouts').insert(fresh.map(r => ({ client_id: id, workout_id: r.workout_id, date: r.date })))
+    const { error } = await supabase.from('client_workouts').insert(fresh.map(r => ({ id: crypto.randomUUID(), client_id: id, workout_id: r.workout_id, date: r.date })))
     if (error) return { error: 'Could not add the sessions. Please try again.' }
     return { added: fresh.length, skipped: rows.length - fresh.length }
   }

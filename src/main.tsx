@@ -6,11 +6,13 @@ import './index.css'
 import App from './App'
 import { AuthProvider } from './auth'
 import { refreshTabIcon } from './lib/branding'
+import { startSync } from './lib/offline'
 
 refreshTabIcon()
 window.addEventListener('pageshow', refreshTabIcon)
 
 enableChipDrag()
+startSync()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>
