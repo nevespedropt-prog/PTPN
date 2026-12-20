@@ -7,7 +7,7 @@ export async function offlineChecks({ open, sql, IDS, BASE, ok }) {
   await sql("insert into workout_items(workout_id, exercise_id, exercise_name, sort, sets, reps) values($1,$2,'Offline move',0,2,'8')", [w, ex])
   const cw = (await sql("insert into client_workouts(client_id, workout_id, date) values($1,$2,current_date) returning id", [IDS.ana, w]))[0].id
   const ana = await open('ana', { w: 390, h: 844 })
-  await ana.page.goto(BASE + '/session/' + cw, { waitUntil: 'networkidle' })
+  await ana.page.goto(BASE + '/workout/' + cw, { waitUntil: 'networkidle' })
   await ana.page.waitForTimeout(800)
   await ana.ctx.setOffline(true)
   await ana.page.evaluate(() => window.dispatchEvent(new Event('offline')))
