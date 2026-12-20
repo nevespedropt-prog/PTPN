@@ -66,17 +66,17 @@ function Workouts() {
 
   async function create() {
     setBusy(true)
-    const { data, error } = await supabase.from('workouts').insert({ name: 'New workout', created_by: profile!.id }).select().single()
+    const { data, error } = await supabase.from('workouts').insert({ id: crypto.randomUUID(), name: 'New workout', created_by: profile!.id }).select().single()
     setBusy(false)
     if (error) return alert(error.message)
     returnState.open(`/library/workouts/${data.id}`)
   }
   async function duplicate(w: Workout) {
     setBusy(true)
-    const { data: copy, error } = await supabase.from('workouts').insert({ name: `${w.name} (copy)`, description: w.description, format: w.format, duration_min: w.duration_min, rounds: w.rounds, created_by: profile!.id }).select().single()
+    const { data: copy, error } = await supabase.from('workouts').insert({ id: crypto.randomUUID(), name: `${w.name} (copy)`, description: w.description, format: w.format, duration_min: w.duration_min, rounds: w.rounds, created_by: profile!.id }).select().single()
     if (error) { setBusy(false); return alert(error.message) }
     const { data: items } = await supabase.from('workout_items').select('*').eq('workout_id', w.id)
-    if (items?.length) await supabase.from('workout_items').insert(items.map(({ id: _id, workout_id: _w, ...r }) => ({ ...r, workout_id: copy.id })))
+    if (items?.length) await supabase.from('workout_items').insert(items.map(({ id: _id, workout_id: _w, ...r }) => ({ ...r, id: crypto.randomUUID(), workout_id: copy.id })))
     setBusy(false); returnState.open(`/library/workouts/${copy.id}`)
   }
   async function remove(w: Workout) {

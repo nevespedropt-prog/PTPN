@@ -20,6 +20,7 @@ import { clientSessionBrowserChecks } from './client-sessions.mjs'
 import { trainingEditChecks } from './training-edit.mjs'
 import { coachEditLogsBrowserChecks } from './coach-edit-logs.mjs'
 import { coachEditHabitsBrowserChecks } from './coach-edit-habits.mjs'
+import { offlineChecks } from './offline.mjs'
 import { coachEditProgressBrowserChecks } from './coach-edit-progress.mjs'
 import { challengeIdeasBrowserChecks } from './challenge-ideas.mjs'
 import { scrollLockChecks } from './scroll-lock.mjs'
@@ -88,6 +89,7 @@ await clientSessionBrowserChecks({ open, sql, IDS, BASE, shot, clean, ok })
 await trainingEditChecks({ open, sql, IDS, BASE, shot, clean, ok })
 await coachEditLogsBrowserChecks({ open, sql, IDS, BASE, shot, clean, ok })
 await coachEditHabitsBrowserChecks({ open, sql, IDS, BASE, shot, clean, ok })
+await offlineChecks({ open, sql, IDS, BASE, shot, clean, ok })
 await coachEditProgressBrowserChecks({ open, sql, IDS, BASE, shot, clean, ok })
 await challengeIdeasBrowserChecks({ open, sql, IDS, BASE, shot, ok })
 await scrollLockChecks({ open, BASE, ok })

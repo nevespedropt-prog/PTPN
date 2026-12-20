@@ -1,3 +1,4 @@
+import { useOutbox, retryFailed, discardFailed } from '../lib/offline'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from './Icon'
@@ -53,14 +54,24 @@ export function InstallCard() {
   )
 }
 
-/** Thin bar shown while the phone has no connection. */
+/** Thin bar: no connection, saved changes waiting to upload, or changes that could not upload. */
 export function OfflineBar() {
   const [off, setOff] = useState(!navigator.onLine)
+  const { pending, failed, busy, error } = useOutbox()
   useEffect(() => {
     const on = () => setOff(false), out = () => setOff(true)
     window.addEventListener('online', on); window.addEventListener('offline', out)
     return () => { window.removeEventListener('online', on); window.removeEventListener('offline', out) }
   }, [])
-  if (!off) return null
-  return <div className="offline-bar" role="status">You are offline. Changes will not save until you reconnect.</div>
+  const waiting = pending + failed
+  if (off) return <div className="offline-bar" role="status">You are offline. Workouts you build or log are saved on this phone and upload when you reconnect.{waiting > 0 ? ` (${waiting} waiting)` : ''}</div>
+  if (failed > 0) return (
+    <div className="offline-bar" role="status">
+      {failed} saved change{failed === 1 ? '' : 's'} could not upload{error ? `: ${error}` : '.'}{' '}
+      <button className="btn sm" onClick={() => void retryFailed()}>Try again</button>{' '}
+      <button className="btn sm ghost" onClick={() => void discardFailed()}>Discard</button>
+    </div>
+  )
+  if (pending > 0) return <div className="offline-bar" role="status">{busy ? 'Uploading' : 'Waiting to upload'} {pending} saved change{pending === 1 ? '' : 's'}...</div>
+  return null
 }

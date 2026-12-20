@@ -28,7 +28,7 @@ export function AssignWorkout({ workout, clients, onClose, presetClient }: { wor
 
   async function go() {
     setBusy(true); setMsg('')
-    const rows = picked.flatMap(client_id => Array.from({ length: repeat + 1 }, (_, i) => ({ client_id, workout_id: workout.id, date: addDays(date, i * 7) })))
+    const rows = picked.flatMap(client_id => Array.from({ length: repeat + 1 }, (_, i) => ({ id: crypto.randomUUID(), client_id, workout_id: workout.id, date: addDays(date, i * 7) })))
     const { error } = await supabase.from('client_workouts').insert(rows)
     setBusy(false)
     if (error) return setMsg(error.message)
@@ -62,7 +62,7 @@ export function AssignProgram({ program, days, clients, onClose, presetClient }:
     setBusy(true); setMsg('')
     const monday = addDays(start, 1 - weekday(start))
     const rows = picked.flatMap(client_id => days.map(d => ({
-      client_id, workout_id: d.workout_id, program_id: program.id, date: addDays(monday, (d.week - 1) * 7 + (d.day - 1)),
+      id: crypto.randomUUID(), client_id, workout_id: d.workout_id, program_id: program.id, date: addDays(monday, (d.week - 1) * 7 + (d.day - 1)),
     }))).filter(r => r.date >= start)
     if (rows.length === 0) { setBusy(false); return setMsg('This programme has no workouts scheduled yet.') }
     const { error } = await supabase.from('client_workouts').insert(rows)
